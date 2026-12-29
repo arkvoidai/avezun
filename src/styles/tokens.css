@@ -1,0 +1,162 @@
+:root {
+  /* Light surfaces */
+  --bg: #ffffff;
+  --bg-alt: #f5f5f7;
+  --bg-raised: #fbfbfd;
+
+  /* Dark surfaces */
+  --bg-dark: #000000;
+  --bg-dark-2: #1d1d1f;
+  --bg-dark-3: #2c2c2e;
+
+  /* Text */
+  --text: #1d1d1f;
+  --text-2: #6e6e73;
+  --text-3: #86868b;
+  --text-inv: #f5f5f7;
+  --text-inv-2: #a1a1a6;
+
+  /* Hairlines & control boundaries */
+  --line: #d2d2d7;
+  --line-dark: #424245;
+  --line-control: #86868b;
+  --line-dark-control: #6e6e73;
+
+  /* Single Blue Accent */
+  --blue: #0071e3;
+  --blue-hover: #0068d1;
+  --blue-press: #006edb;
+  --link: #0066cc;
+  --link-dark: #2997ff;
+
+  /* Semantic Status (all pairs >= 4.5:1) */
+  --success: #167432;
+  --success-bg: #e8f5ec;
+  --success-dark: #4ade80;
+  --success-dark-bg: #0d2616;
+
+  --error: #d70015;
+  --error-bg: #fceaeb;
+  --error-dark: #ff6b6b;
+  --error-dark-bg: #2d1214;
+
+  --warning: #8a5a00;
+  --warning-bg: #faf1df;
+  --warning-dark: #f6c15c;
+  --warning-dark-bg: #2b200b;
+
+  --info: #0066cc;
+  --info-bg: #e8f2fc;
+  --info-dark: #2997ff;
+  --info-dark-bg: #0d2238;
+
+  /* Surface-scoped active tokens (default: light) */
+  --surface-bg: var(--bg);
+  --surface-card: var(--bg-alt);
+  --surface-raised: var(--bg-raised);
+  --surface-fg: var(--text);
+  --surface-fg-muted: var(--text-2);
+  --surface-line: var(--line);
+  --surface-line-control: var(--line-control);
+  --surface-link: var(--link);
+  --surface-focus-offset: var(--bg);
+
+  --status-success-fg: var(--success);
+  --status-success-bg: var(--success-bg);
+  --status-warning-fg: var(--warning);
+  --status-warning-bg: var(--warning-bg);
+  --status-error-fg: var(--error);
+  --status-error-bg: var(--error-bg);
+  --status-info-fg: var(--info);
+  --status-info-bg: var(--info-bg);
+
+  /* Depth & Surfaces */
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 30px rgba(0, 0, 0, 0.06);
+  --shadow-card-hover:
+    0 4px 12px rgba(0, 0, 0, 0.06), 0 16px 40px rgba(0, 0, 0, 0.1);
+  --dark-card-gradient: linear-gradient(
+    180deg,
+    var(--bg-dark-2) 0%,
+    var(--bg-dark) 100%
+  );
+  --hero-radial: radial-gradient(
+    65% 60% at 50% 45%,
+    rgba(0, 113, 227, 0.08) 0%,
+    rgba(245, 245, 247, 0.65) 55%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  --nav-bg: rgba(255, 255, 255, 0.72);
+  --sheet-bg: rgba(255, 255, 255, 0.97);
+  --scrim-bg: rgba(0, 0, 0, 0.45);
+  --mockup-shadow: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0.22) 0%,
+    rgba(0, 0, 0, 0) 70%
+  );
+
+  /* Typography */
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text',
+    'Inter Variable', 'Inter', system-ui, sans-serif;
+
+  --text-hero: clamp(2.5rem, 5.4vw, 5.5rem);
+  --text-section: clamp(2rem, 3.5vw, 3.5rem);
+  --text-card: clamp(1.3125rem, 1.5vw, 1.75rem);
+  --text-body: clamp(1rem, 0.15vw + 0.97rem, 1.0625rem);
+  --text-small: 0.875rem;
+  --text-eyebrow: 0.875rem;
+
+  /* Radii & Layout */
+  --radius-card-lg: 28px;
+  --radius-card-md: 20px;
+  --radius-control: 12px;
+  --radius-pill: 9999px;
+  --container-text: 1080px;
+  --container-visual: 1280px;
+}
+
+[data-tone='light'] {
+  --surface-bg: var(--bg);
+  --surface-card: var(--bg-alt);
+  --surface-raised: var(--bg-raised);
+  --surface-fg: var(--text);
+  --surface-fg-muted: var(--text-2);
+  --surface-line: var(--line);
+  --surface-line-control: var(--line-control);
+  --surface-link: var(--link);
+  --surface-focus-offset: var(--bg);
+}
+
+[data-tone='alt'] {
+  --surface-bg: var(--bg-alt);
+  --surface-card: var(--bg);
+  --surface-raised: var(--bg);
+  --surface-fg: var(--text);
+  --surface-fg-muted: var(--text-2);
+  --surface-line: var(--line);
+  --surface-line-control: var(--line-control);
+  --surface-link: var(--link);
+  --surface-focus-offset: var(--bg-alt);
+}
+
+[data-tone='dark'],
+[data-surface='stage'] {
+  --surface-bg: var(--bg-dark);
+  --surface-card: var(--bg-dark-2);
+  --surface-raised: var(--bg-dark-3);
+  --surface-fg: var(--text-inv);
+  --surface-fg-muted: var(--text-inv-2);
+  --surface-line: var(--line-dark);
+  --surface-line-control: var(--line-dark-control);
+  --surface-link: var(--link-dark);
+  --surface-focus-offset: var(--bg-dark);
+
+  --status-success-fg: var(--success-dark);
+  --status-success-bg: var(--success-dark-bg);
+  --status-warning-fg: var(--warning-dark);
+  --status-warning-bg: var(--warning-dark-bg);
+  --status-error-fg: var(--error-dark);
+  --status-error-bg: var(--error-dark-bg);
+  --status-info-fg: var(--info-dark);
+  --status-info-bg: var(--info-dark-bg);
+}

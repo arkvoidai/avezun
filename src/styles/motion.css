@@ -1,0 +1,183 @@
+:root {
+  --motion-ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-reveal-duration: 600ms;
+  --motion-reveal-stagger: 80ms;
+  --motion-reveal-offset: 16px;
+  --motion-hero-duration: 900ms;
+  --motion-hero-offset: 24px;
+  --motion-card-duration: 300ms;
+  --motion-nav-duration: 200ms;
+  --motion-menu-duration: 240ms;
+  --motion-route-duration: 160ms;
+  --motion-press-duration: 120ms;
+  --motion-press-scale: 0.98;
+  --motion-marquee-duration: 40s;
+  --motion-flip-duration: 280ms;
+  --motion-thumb-duration: 220ms;
+}
+
+@keyframes avezun-route-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes avezun-hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--motion-hero-offset));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes avezun-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes avezun-marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.avezun-route-enter {
+  animation: avezun-route-fade var(--motion-route-duration) ease-out both;
+}
+
+.avezun-hero-mockups {
+  animation: avezun-hero-rise var(--motion-hero-duration)
+    var(--motion-ease-calm) 160ms both;
+}
+
+.avezun-sheet-enter {
+  animation: avezun-sheet-in var(--motion-menu-duration) var(--motion-ease-calm)
+    both;
+}
+
+.avezun-reveal {
+  opacity: 0;
+  transform: translateY(var(--motion-reveal-offset));
+  transition:
+    opacity var(--motion-reveal-duration) var(--motion-ease-calm),
+    transform var(--motion-reveal-duration) var(--motion-ease-calm);
+}
+
+.avezun-reveal[data-visible='true'] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.avezun-card-hover {
+  transition:
+    transform var(--motion-card-duration) var(--motion-ease-calm),
+    box-shadow var(--motion-card-duration) var(--motion-ease-calm);
+}
+
+@media (hover: hover) {
+  .avezun-card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-card-hover);
+  }
+}
+
+.avezun-marquee-track {
+  animation: avezun-marquee-scroll var(--motion-marquee-duration) linear
+    infinite;
+}
+
+.avezun-marquee-region:hover .avezun-marquee-track,
+.avezun-marquee-region[data-paused='true'] .avezun-marquee-track {
+  animation-play-state: paused;
+}
+
+.avezun-card-scene {
+  perspective: 900px;
+}
+
+.avezun-card-3d {
+  transform-style: preserve-3d;
+  transition: transform var(--motion-flip-duration) var(--motion-ease-calm);
+}
+
+.avezun-card-3d[data-flipped='true'] {
+  transform: rotateY(180deg);
+}
+
+.avezun-card-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.avezun-card-face-back {
+  transform: rotateY(180deg);
+}
+
+.avezun-thumb-glide {
+  transition:
+    transform var(--motion-thumb-duration) var(--motion-ease-calm),
+    width var(--motion-thumb-duration) var(--motion-ease-calm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-reveal-duration: 0ms;
+    --motion-reveal-stagger: 0ms;
+    --motion-reveal-offset: 0px;
+    --motion-hero-duration: 0ms;
+    --motion-hero-offset: 0px;
+    --motion-card-duration: 0ms;
+    --motion-nav-duration: 0ms;
+    --motion-menu-duration: 0ms;
+    --motion-route-duration: 0ms;
+    --motion-press-scale: 1;
+    --motion-flip-duration: 0ms;
+    --motion-thumb-duration: 0ms;
+  }
+
+  .avezun-route-enter,
+  .avezun-hero-mockups,
+  .avezun-sheet-enter,
+  .avezun-marquee-track {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .avezun-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .avezun-card-hover,
+  .avezun-card-hover:hover {
+    transform: none !important;
+    transition-property: color, background-color, border-color !important;
+    transition-duration: 0ms !important;
+  }
+
+  .avezun-card-3d {
+    transform-style: flat !important;
+    transition: opacity 0ms linear !important;
+    transform: none !important;
+  }
+
+  .avezun-thumb-glide {
+    transition: none !important;
+  }
+}

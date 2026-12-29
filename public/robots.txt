@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /app/
+Disallow: /login
+Disallow: /signup
+Disallow: /onboarding
+Disallow: /accept-invite
+Disallow: /reset-password
+Disallow: /forgot-password
+
+Sitemap: https://avezun.com/sitemap.xml

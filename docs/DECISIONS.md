@@ -1,0 +1,12 @@
+# Architecture and Technical Decisions
+
+- **2026-12-29**: Client-only Vite SPA; no custom server; Supabase for backend; migrations as SQL files applied manually.
+- **2026-12-29**: Visual system replaced with Apple-class neutral palette and single blue accent; orange removed; Space Grotesk removed.
+  - **Surfaces & Accent**: Light (`--bg #FFFFFF`, `--bg-alt #F5F5F7`, `--bg-raised #FBFBFD`) and dark (`--bg-dark #000000`, `--bg-dark-2 #1D1D1F`, `--bg-dark-3 #2C2C2E`) alternating full-bleed bands with single accent `--blue #0071E3` (hover adjusted to `#0068D1` for 5.38:1 AA white-text contrast) and `--link #0066CC` / `--link-dark #2997FF`.
+  - **Typography**: System SF Pro stack falling back to self-hosted `@fontsource-variable/inter` with `font-display: swap` and OpenType features `"ss01", "cv11"`.
+  - **Motion**: Calm `600ms` scroll reveals (`16px` rise, `80ms` stagger via `IntersectionObserver`), `900ms` hero mockup entry with `12px` max scroll parallax on the display mockup, `300ms` desktop pointer card lift, and full motion removal under `prefers-reduced-motion: reduce`. Full contrast table in `docs/CONTRAST.md`.
+- **2026-12-29 (Prompt 6)**: Homepage polish & production web hardening:
+  - **Build-time Prerendering & SEO**: Public routes (`/`, `/pricing`, `/privacy`, `/terms`) prerender statically at build time via `react-dom/static` (`src/entry-prerender.tsx` + `scripts/prerender.mjs`), generating route-specific `<title>`, `<meta name="description">`, canonical URL, Open Graph / Twitter tags, Latin Inter `.woff2` `<link rel="preload">`, `sitemap.xml`, and `Organization` + `SoftwareApplication` JSON-LD on `/`. Authenticated `/app/*`, `/play/*`, and `/display/*` remain client-rendered.
+  - **Analytics-free Posture**: Zero third-party trackers, cookie banners, or analytics beacons are shipped; only functional `localStorage` or auth cookies are used when signing in.
+  - **Bundle & Security Headers**: Auth/Supabase providers live inside lazy `AuthRoutesShell` so marketing routes do not load `@supabase/supabase-js` or `@tanstack/react-query` on initial paint. `vercel.json` enforces strict CSP, HSTS (`max-age=63072000; includeSubDomains`), `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, `X-Frame-Options: SAMEORIGIN` outside `/play/*` & `/display/*`, and cache headers (`/assets/*` immutable 1yr, prerendered HTML `no-cache, no-store, must-revalidate`, `/play/*` rules preserved).
+
